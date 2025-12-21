@@ -1,3 +1,8 @@
+<?php
+include("config/db.php");
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -37,7 +42,7 @@
                 sharing happiness has never been simpler.
 
             </p>
-            <button type="button" class="button">Shop Now</button>
+            <button type="button" id="shopNow">Shop Now</button>
         </div>
         <div class="main">
             <img src="assets\main.png" alt="">
@@ -75,53 +80,21 @@
     </div>
 
     <section class="collections">
-        <div class="collection">
-            <img src="assets\flower1.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-            <button type="button">Buy Now</button>
-        </div>
-        <div class="collection">
-            <img src="assets\flower2.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower3.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower4.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower5.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower6.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower7.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower8.jpeg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-        <div class="collection">
-            <img src="assets\flower9.jpg" alt="">
-            <h3>Rose Boquet</h3>
-            <p>price</p>
-        </div>
-    </section>
+
+<?php
+$result = mysqli_query($conn, "SELECT * FROM products");
+
+while ($row = mysqli_fetch_assoc($result)) {
+?>
+    <div class="collection">
+        <img src="assets/<?php echo $row['image']; ?>" alt="">
+        <h3><?php echo $row['name']; ?></h3>
+        <p>₹<?php echo $row['price']; ?></p>
+        <button type="button">Buy Now</button>
+    </div>
+<?php } ?>
+
+</section>
 
     <!-- for footer section -->
     <section class="footer">

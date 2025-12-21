@@ -84,7 +84,7 @@ body {
     padding: 158px;
 }
 
-.button {
+#shopNow {
     background-color: black;
     color: white;
     box-shadow: 2rem .1rem 1rem rgba(0, 0, 0, .1);
@@ -151,6 +151,18 @@ body {
     font-weight: 600;
     justify-content: center;
     text-align: center;
+}
+
+#buyNow {
+    background-color: black;
+    color: white;
+    box-shadow: 2rem .1rem 1rem rgba(0, 0, 0, .1);
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 5px;
+    margin-bottom: 14px;
 }
 
 /* for footer section */
